@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import './index.css'
 
 function Square({ value, onSquareClick }) {
   return (
@@ -42,24 +43,22 @@ function Board({ xIsNext, squares, onPlay }) {
         <Square value={squares[5]} onSquareClick={() => handleClick(5)} />
         <Square value={squares[6]} onSquareClick={() => handleClick(6)} />
         <Square value={squares[7]} onSquareClick={() => handleClick(7)} />
-        <Square value={squares[8]} onSquareClick={() => handleClick(8)} />
+
       </div>
     </>
   );
 }
 
 export default function game() {
-  const [xIsNext, setXIsNext] = useState(true);
   const [history, setHistory] = useState([Array(9).fill(null)])
   // state untuk sekarang kita ada di move berapa agar ada penyimpnan nya 
   const [currentMove, setCurrentMove] = useState(0);
+  const xIsNext = currentMove % 2 === 0;
   const currentSquares = history[currentMove]
 
   // fungsi yang dimana kita mau lompat kemana  
   function jumpTo(nextMove) {
     setCurrentMove(nextMove);
-    // tentukan giliran nya 
-    setXIsNext(nextMove % 2 === 0);
   }
 
   // fungsi untuk menghandle setiap keadaan 
@@ -68,8 +67,7 @@ export default function game() {
     const nextHistory = [...history.slice(0, currentMove + 1), nextSquares]
       ; setHistory(nextHistory);
     setCurrentMove(nextHistory.length - 1)
-    //switch giliran pemain 
-    setXIsNext(!xIsNext);
+
   }
 
   // tombol yang meyimpan rangkaian tombol, setiap keadaan nya 
